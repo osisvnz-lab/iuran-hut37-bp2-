@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Iuran HUT ke-37 | SMK Bina Patria 2 Sukoharjo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --card-bg: rgba(17, 24, 39, 0.72);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-cyan: #06b6d4;
+      --accent-purple: #8b5cf6;
+      --accent-pink: #ec4899;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.18), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.18), transparent 35%),
+        radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.12), transparent 40%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Header */
+    header {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    .db-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--warning);
+      box-shadow: 0 0 8px var(--warning);
+    }
+    .dot.online {
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+    }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-sub {
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      margin-top: 4px;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: rgba(255, 255, 255, 0.08);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+      transition: width 0.4s ease;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input, select {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--card-border);
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .quick-amounts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .chip-btn {
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: var(--accent-cyan);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn:hover {
+      background: rgba(6, 182, 212, 0.28);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      margin-top: 16px;
+      width: 100%;
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-cicil {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .btn-del {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .btn-export {
+      background: rgba(139, 92, 246, 0.22);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .badge-lunas {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .badge-cicil {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #111827;
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 22px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-cancel {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <header>
+    <div>
+      <span class="brand-badge">Dies Natalis ke-37 • A Spectrum of Dreams</span>
+      <h1>Sistem Pendataan Iuran Siswa (Rp30.000)</h1>
+      <p>SMK Bina Patria 2 Sukoharjo • Portal Ketua Kelas & Sekretaris Panitia</p>
+    </div>
+    <div class="db-status">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Mode Lokal (Demo)</span>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" id="tabKetua" onclick="switchTab('ketua')">
+      📋 Input Ketua Kelas
+    </button>
+    <button class="tab-btn" id="tabSekretaris" onclick="switchTab('sekretaris')">
+      🔐 Dashboard Sekretaris
+    </button>
+  </div>
+
+  <!-- VIEW 1: PORTAL KETUA KELAS -->
+  <div id="viewKetua">
+    <div class="card">
+      <div class="card-title">
+        <span>Form Input Iuran / Cicilan Siswa</span>
+        <span style="font-size:0.8rem; color:var(--accent-cyan);">Target: Rp30.000 / siswa</span>
+      </div>
+
+      <form id="formIuran">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="kelasSelect">Pilih Kelas</label>
+            <select id="kelasSelect" required>
+              <option value="">-- Pilih Kelas --</option>
+              <!-- Daftar kelas diisi otomatis oleh JS -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="noAbsen">No. Absen</label>
+            <input type="number" id="noAbsen" min="1" max="50" placeholder="Contoh: 1" required />
+          </div>
+
+          <div class="form-group">
+            <label for="namaSiswa">Nama Lengkap Siswa</label>
+            <input type="text" id="namaSiswa" placeholder="Nama Lengkap Siswa" required />
+          </div>
+
+          <div class="form-group">
+            <label for="nominalBayar">Nominal Setoran Sekarang (Rp)</label>
+            <input type="number" id="nominalBayar" min="1000" max="30000" step="500" placeholder="Contoh: 15000 atau 30000" required />
+            <div class="quick-amounts">
+              <button type="button" class="chip-btn" onclick="setNominal(10000)">Rp10.000</button>
+              <button type="button" class="chip-btn" onclick="setNominal(15000)">Rp15.000</button>
+              <button type="button" class="chip-btn" onclick="setNominal(20000)">Rp20.000</button>
+              <button type="button" class="chip-btn" onclick="setNominal(30000)">Lunas Rp30.000</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 14px;">
+          <label for="namaKetua">Nama Ketua Kelas / Penyetor (Opsional)</label>
+          <input type="text" id="namaKetua" placeholder="Nama ketua kelas yang menginput data" />
+        </div>
+
+        <button type="submit" class="btn-primary">💾 Simpan Data Pembayaran</button>
+      </form>
+    </div>
+
+    <!-- DATA KELAS TERPILIH -->
+    <div class="card">
+      <div class="card-title">
+        <span id="judulTabelKelas">Daftar Setoran Kelas (Pilih Kelas di Atas)</span>
+        <span id="ringkasanKelas" style="font-size:0.82rem; color:var(--text-muted);">0 Siswa</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Absen</th>
+              <th>Nama Siswa</th>
+              <th>Terkumpul</th>
+              <th>Kurang</th>
+              <th>Status</th>
+              <th>Aksi Cicilan</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyKelas">
+            <tr>
+              <td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">
+                Silakan pilih kelas terlebih dahulu untuk melihat data atau menambah cicilan.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: DASHBOARD SEKRETARIS -->
+  <div id="viewSekretaris" class="hidden">
+    <!-- LOCK SCREEN -->
+    <div id="sekretarisLock" class="card" style="max-width:440px; margin: 30px auto; text-align:center;">
+      <h3 style="margin-bottom:8px;">🔒 Akses Khusus Sekretaris</h3>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:16px;">
+        Masukkan PIN Sekretaris Panitia HUT ke-37 untuk membuka rekap seluruh kelas & export laporan.
+      </p>
+      <input type="password" id="pinInput" placeholder="Masukkan PIN Sekretaris..." style="width:100%; text-align:center; margin-bottom:12px;" />
+      <button class="btn-primary" style="margin-top:0;" onclick="unlockSekretaris()">Buka Dashboard Pusat</button>
+    </div>
+
+    <!-- UNLOCKED CONTENT -->
+    <div id="sekretarisDashboard" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total Dana Terkumpul</div>
+          <div class="stat-value" id="statTotalDana">Rp0</div>
+          <div class="stat-sub">Target Proposal: Rp7.500.000</div>
+          <div class="progress-wrap">
+            <div class="progress-bar" id="progressBarTarget"></div>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-label">Total Siswa Terdata</div>
+          <div class="stat-value" id="statTotalSiswa">0</div>
+          <div class="stat-sub" id="statPersenTarget">0% dari target iuran</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-label">Siswa Lunas (Rp30.000)</div>
+          <div class="stat-value" style="color:#34d399;" id="statLunas">0</div>
+          <div class="stat-sub">Sudah melunasi penuh</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-label">Masih Mencicil</div>
+          <div class="stat-value" style="color:#fbbf24;" id="statCicil">0</div>
+          <div class="stat-sub" id="statSisaPiutang">Sisa kekurangan: Rp0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Rekapitulasi Seluruh Kelas</span>
+          <button class="btn-export" onclick="exportCSV()">📥 Download Rekap Excel (.CSV)</button>
+        </div>
+
+        <div class="form-grid" style="margin-bottom: 14px;">
+          <div class="form-group">
+            <label>Filter Kelas</label>
+            <select id="filterKelasAdmin" onchange="renderAdminTable()">
+              <option value="ALL">Semua Kelas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Filter Status</label>
+            <select id="filterStatusAdmin" onchange="renderAdminTable()">
+              <option value="ALL">Semua Status</option>
+              <option value="LUNAS">Lunas (Rp30.000)</option>
+              <option value="CICILAN">Masih Mencicil</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cari Nama Siswa</label>
+            <input type="text" id="searchSiswaAdmin" placeholder="Ketik nama siswa..." oninput="renderAdminTable()" />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kelas</th>
+                <th>Absen</th>
+                <th>Nama Siswa</th>
+                <th>Masuk</th>
+                <th>Kurang</th>
+                <th>Status</th>
+                <th>Penginput</th>
+                <th>Update Terakhir</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyAdmin"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TAMBAH CICILAN -->
+<div id="modalCicil" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 style="margin-bottom:6px;">Tambah Cicilan Iuran</h3>
+    <p id="modalInfoSiswa" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;"></p>
+    <div class="form-group">
+      <label for="inputTambahCicil">Nominal Tambahan (Rp)</label>
+      <input type="number" id="inputTambahCicil" min="1000" step="500" />
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" onclick="closeModalCicil()">Batal</button>
+      <button type="button" class="btn-primary" style="margin-top:0; flex:1;" onclick="simpanCicilanTambahan()">Simpan Cicilan</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE SDK (COMPAT MODE AGAR JALAN LANGSUNG DI BROWSER / VERCEL) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+  // =========================================================================
+  // 1. KONFIGURASI UTAMA (EDIT SESUAI KEBUTUHAN SEKOLAH)
+  // =========================================================================
+  const TARGET_PER_SISWA = 30000;
+  const TARGET_PROPOSAL_TOTAL = 7500000; // Sesuai RAB Proposal HUT ke-37
+  const PIN_SEKRETARIS = "binzpunk";    // Ganti PIN sesuai keinginanmu
+
+  // Daftar kelas di SMK Bina Patria 2 Sukoharjo (Silakan sesuaikan jumlah kelasnya)
+  const DAFTAR_KELAS = [
+    "X TKJ ",
+    "X TKR A", "X TKR B",
+    "X TMI A", "X TMI B",
+    "XI TKJ ",
+    "XI TKR A", "XI TKR B",
+    "XI TMI A", "XI TMI B",
+    "XII TKJ",
+    "XII TKR A", "XII TKR B",
+    "XII TMI A", "XII TMI B"
+  ];
+
+  // =========================================================================
+  // 2. KONFIGURASI DATABASE CLOUD (FIREBASE REALTIME DATABASE)
+  // Tempelkan firebaseConfig milikmu di bawah ini agar tersinkron online!
+  // Jika masih kosong ("MASUKKAN_API_KEY_KAMU"), web otomatis pakai mode demo lokal.
+  // =========================================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyD6Nz4PBNwLVGq1zjbgdwh0tNn7ms3kfjY",
+    authDomain: "iuran-hut37-bp2-3f54a.firebaseapp.com",
+    databaseURL: "https://iuran-hut37-bp2-3f54a-default-rtdb.asia-southeast1.firebasedatabase.app"
+    projectId: "iuran-hut37-bp2-3f54a",
+    storageBucket: "iuran-hut37-bp2-3f54a.firebasestorage.app",
+    messagingSenderId: "153616440715",
+    appId: "1:153616440715:web:965fe085f3349408f4638e",
+    measurementId: "G-WHPECK3YT6"
+};
+
+  let useFirebase = false;
+  let db = null;
+  let allRecords = {}; // Format: { id_unik: { kelas, absen, nama, bayar, penginput, updatedAt } }
+  let activeCicilId = null;
+
+  // Cek apakah Firebase sudah diisi
+  if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("MASUKKAN_API_KEY")) {
+    try {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database();
+      useFirebase = true;
+      document.getElementById("statusDot").classList.add("online");
+      document.getElementById("statusText").textContent = "Cloud Online (Firebase)";
+    } catch (err) {
+      console.error("Gagal inisialisasi Firebase:", err);
+    }
+  }
+
+  // =========================================================================
+  // 3. INISIALISASI DROPDOWN KELAS & LISTENER DATA
+  // =========================================================================
+  function initDropdowns() {
+    const selKetua = document.getElementById("kelasSelect");
+    const selAdmin = document.getElementById("filterKelasAdmin");
+
+    DAFTAR_KELAS.forEach(kls => {
+      const opt1 = document.createElement("option");
+      opt1.value = kls;
+      opt1.textContent = kls;
+      selKetua.appendChild(opt1);
+
+      const opt2 = document.createElement("option");
+      opt2.value = kls;
+      opt2.textContent = kls;
+      selAdmin.appendChild(opt2);
+    });
+
+    selKetua.addEventListener("change", renderKelasTable);
+  }
+
+  function startDataSync() {
+    if (useFirebase) {
+      db.ref("iuran_hut_37").on("value", (snapshot) => {
+        allRecords = snapshot.val() || {};
+        renderKelasTable();
+        renderAdminTable();
+      });
+    } else {
+      const saved = localStorage.getItem("hut37_iuran_db");
+      allRecords = saved ? JSON.parse(saved) : {};
+      renderKelasTable();
+      renderAdminTable();
+    }
+  }
+
+  function saveRecordToDB(id, dataObj) {
+    if (useFirebase) {
+      return db.ref("iuran_hut_37/" + id).set(dataObj);
+    } else {
+      allRecords[id] = dataObj;
+      localStorage.setItem("hut37_iuran_db", JSON.stringify(allRecords));
+      renderKelasTable();
+      renderAdminTable();
+      return Promise.resolve();
+    }
+  }
+
+  function deleteRecordFromDB(id) {
+    if (useFirebase) {
+      return db.ref("iuran_hut_37/" + id).remove();
+    } else {
+      delete allRecords[id];
+      localStorage.setItem("hut37_iuran_db", JSON.stringify(allRecords));
+      renderKelasTable();
+      renderAdminTable();
+      return Promise.resolve();
+    }
+  }
+
+  // =========================================================================
+  // 4. LOGIKA INPUT & CICILAN KETUA KELAS
+  // =========================================================================
+  function formatRupiah(angka) {
+    return "Rp" + Number(angka || 0).toLocaleString("id-ID");
+  }
+
+  function setNominal(val) {
+    document.getElementById("nominalBayar").value = val;
+  }
+
+  function makeStudentKey(kelas, absen) {
+    return `${kelas.replace(/\s+/g, "_")}_ABSEN_${String(absen).padStart(2, "0")}`;
+  }
+
+  document.getElementById("formIuran").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const kelas = document.getElementById("kelasSelect").value;
+    const absen = parseInt(document.getElementById("noAbsen").value, 10);
+    const nama = document.getElementById("namaSiswa").value.trim();
+    const nominal = parseInt(document.getElementById("nominalBayar").value, 10);
+    const penginput = document.getElementById("namaKetua").value.trim() || "Ketua Kelas";
+
+    if (!kelas || !absen || !nama || isNaN(nominal) || nominal <= 0) {
+      alert("Mohon lengkapi semua data dengan benar.");
+      return;
+    }
+
+    const id = makeStudentKey(kelas, absen);
+    const existing = allRecords[id];
+    const waktu = new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
+
+    let totalBaru = nominal;
+    if (existing) {
+      const konfirmasi = confirm(
+        `Siswa absen ${absen} di kelas ${kelas} (${existing.nama}) sudah tercatat bayar ${formatRupiah(existing.bayar)}.\n\n` +
+        `Klik OK untuk MENAMBAHKAN cicilan sebesar ${formatRupiah(nominal)} (Total jadi ${formatRupiah(Math.min(TARGET_PER_SISWA, existing.bayar + nominal))}).`
+      );
+      if (!konfirmasi) return;
+      totalBaru = Math.min(TARGET_PER_SISWA, existing.bayar + nominal);
+    } else {
+      totalBaru = Math.min(TARGET_PER_SISWA, nominal);
+    }
+
+    const payload = {
+      kelas,
+      absen,
+      nama,
+      bayar: totalBaru,
+      penginput,
+      updatedAt: waktu
+    };
+
+    await saveRecordToDB(id, payload);
+
+    // Reset input siswa saja (kelas & nama ketua tetap agar mudah input massal)
+    document.getElementById("noAbsen").value = "";
+    document.getElementById("namaSiswa").value = "";
+    document.getElementById("nominalBayar").value = "";
+    alert(`Berhasil menyimpan data ${nama} (${kelas})!`);
+  });
+
+  function renderKelasTable() {
+    const kelas = document.getElementById("kelasSelect").value;
+    const tbody = document.getElementById("tbodyKelas");
+    const judul = document.getElementById("judulTabelKelas");
+    const ringkasan = document.getElementById("ringkasanKelas");
+
+    if (!kelas) {
+      judul.textContent = "Daftar Setoran Kelas (Pilih Kelas di Atas)";
+      ringkasan.textContent = "0 Siswa";
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">Silakan pilih kelas terlebih dahulu.</td></tr>`;
+      return;
+    }
+
+    const list = Object.entries(allRecords)
+      .map(([id, item]) => ({ id, ...item }))
+      .filter(item => item.kelas === kelas)
+      .sort((a, b) => a.absen - b.absen);
+
+    const totalKelas = list.reduce((sum, s) => sum + s.bayar, 0);
+    judul.textContent = `Daftar Setoran Kelas ${kelas}`;
+    ringkasan.textContent = `${list.length} Siswa • Terkumpul ${formatRupiah(totalKelas)}`;
+
+    if (list.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">Belum ada data siswa yang diinput untuk kelas ${kelas}.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list.map(s => {
+      const kurang = Math.max(0, TARGET_PER_SISWA - s.bayar);
+      const lunas = kurang === 0;
+      return `
+        <tr>
+          <td>${s.absen}</td>
+          <td><strong>${s.nama}</strong></td>
+          <td>${formatRupiah(s.bayar)}</td>
+          <td>${formatRupiah(kurang)}</td>
+          <td>
+            <span class="badge ${lunas ? 'badge-lunas' : 'badge-cicil'}">
+              ${lunas ? 'LUNAS' : 'CICILAN'}
+            </span>
+          </td>
+          <td>
+            ${lunas
+              ? '<span style="color:var(--text-muted); font-size:0.78rem;">✓ Selesai</span>'
+              : `<button class="btn-sm btn-cicil" onclick="openModalCicil('${s.id}')">+ Cicil</button>`
+            }
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  // Modal Cicilan Cepat
+  function openModalCicil(id) {
+    const s = allRecords[id];
+    if (!s) return;
+    activeCicilId = id;
+    const kurang = TARGET_PER_SISWA - s.bayar;
+    document.getElementById("modalInfoSiswa").textContent =
+      `${s.nama} (${s.kelas} - Absen ${s.absen}) • Sudah bayar ${formatRupiah(s.bayar)}, kurang ${formatRupiah(kurang)}.`;
+    const input = document.getElementById("inputTambahCicil");
+    input.max = kurang;
+    input.value = kurang;
+    document.getElementById("modalCicil").classList.remove("hidden");
+  }
+
+  function closeModalCicil() {
+    activeCicilId = null;
+    document.getElementById("modalCicil").classList.add("hidden");
+  }
+
+  async function simpanCicilanTambahan() {
+    if (!activeCicilId || !allRecords[activeCicilId]) return;
+    const tambah = parseInt(document.getElementById("inputTambahCicil").value, 10);
+    if (isNaN(tambah) || tambah <= 0) {
+      alert("Nominal tidak valid.");
+      return;
+    }
+
+    const s = allRecords[activeCicilId];
+    const totalBaru = Math.min(TARGET_PER_SISWA, s.bayar + tambah);
+    const waktu = new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
+
+    await saveRecordToDB(activeCicilId, {
+      ...s,
+      bayar: totalBaru,
+      updatedAt: waktu
+    });
+
+    closeModalCicil();
+  }
+
+  // =========================================================================
+  // 5. DASHBOARD SEKRETARIS (REKAP PUSAT & EXPORT EXCEL)
+  // =========================================================================
+  function switchTab(tab) {
+    document.getElementById("tabKetua").classList.toggle("active", tab === "ketua");
+    document.getElementById("tabSekretaris").classList.toggle("active", tab === "sekretaris");
+    document.getElementById("viewKetua").classList.toggle("hidden", tab !== "ketua");
+    document.getElementById("viewSekretaris").classList.toggle("hidden", tab !== "sekretaris");
+  }
+
+  function unlockSekretaris() {
+    const pin = document.getElementById("pinInput").value;
+    if (pin === PIN_SEKRETARIS) {
+      document.getElementById("sekretarisLock").classList.add("hidden");
+      document.getElementById("sekretarisDashboard").classList.remove("hidden");
+      renderAdminTable();
+    } else {
+      alert("PIN Sekretaris salah!");
+    }
+  }
+
+  function renderAdminTable() {
+    const allList = Object.entries(allRecords).map(([id, item]) => ({ id, ...item }));
+
+    // Hitung Statistik Global
+    const totalDana = allList.reduce((sum, s) => sum + s.bayar, 0);
+    const totalSiswa = allList.length;
+    const jmlLunas = allList.filter(s => s.bayar >= TARGET_PER_SISWA).length;
+    const jmlCicil = totalSiswa - jmlLunas;
+    const sisaPiutang = allList.reduce((sum, s) => sum + Math.max(0, TARGET_PER_SISWA - s.bayar), 0);
+    const persen = Math.min(100, ((totalDana / TARGET_PROPOSAL_TOTAL) * 100)).toFixed(1);
+
+    document.getElementById("statTotalDana").textContent = formatRupiah(totalDana);
+    document.getElementById("statTotalSiswa").textContent = totalSiswa + " Siswa";
+    document.getElementById("statPersenTarget").textContent = `${persen}% dari target Rp7.500.000`;
+    document.getElementById("progressBarTarget").style.width = `${persen}%`;
+    document.getElementById("statLunas").textContent = jmlLunas + " Siswa";
+    document.getElementById("statCicil").textContent = jmlCicil + " Siswa";
+    document.getElementById("statSisaPiutang").textContent = `Sisa kekurangan: ${formatRupiah(sisaPiutang)}`;
+
+    // Filter Tabel
+    const fKelas = document.getElementById("filterKelasAdmin").value;
+    const fStatus = document.getElementById("filterStatusAdmin").value;
+    const qNama = document.getElementById("searchSiswaAdmin").value.toLowerCase().trim();
+
+    const filtered = allList
+      .filter(s => fKelas === "ALL" || s.kelas === fKelas)
+      .filter(s => {
+        if (fStatus === "LUNAS") return s.bayar >= TARGET_PER_SISWA;
+        if (fStatus === "CICILAN") return s.bayar < TARGET_PER_SISWA;
+        return true;
+      })
+      .filter(s => !qNama || s.nama.toLowerCase().includes(qNama))
+      .sort((a, b) => a.kelas.localeCompare(b.kelas) || a.absen - b.absen);
+
+    const tbody = document.getElementById("tbodyAdmin");
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:24px;">Tidak ada data yang cocok dengan filter.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(s => {
+      const kurang = Math.max(0, TARGET_PER_SISWA - s.bayar);
+      const lunas = kurang === 0;
+      return `
+        <tr>
+          <td><strong>${s.kelas}</strong></td>
+          <td>${s.absen}</td>
+          <td>${s.nama}</td>
+          <td>${formatRupiah(s.bayar)}</td>
+          <td>${formatRupiah(kurang)}</td>
+          <td>
+            <span class="badge ${lunas ? 'badge-lunas' : 'badge-cicil'}">
+              ${lunas ? 'LUNAS' : 'CICILAN'}
+            </span>
+          </td>
+          <td>${s.penginput || '-'}</td>
+          <td style="font-size:0.78rem; color:var(--text-muted);">${s.updatedAt || '-'}</td>
+          <td>
+            <button class="btn-sm btn-del" onclick="hapusEntri('${s.id}', '${s.nama}')">Hapus</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  async function hapusEntri(id, nama) {
+    if (!confirm(`Yakin ingin menghapus data pembayaran atas nama ${nama}?`)) return;
+    await deleteRecordFromDB(id);
+  }
+
+  function exportCSV() {
+    const list = Object.values(allRecords).sort((a, b) => a.kelas.localeCompare(b.kelas) || a.absen - b.absen);
+    if (list.length === 0) {
+      alert("Belum ada data untuk diunduh.");
+      return;
+    }
+
+    const header = ["Kelas", "No Absen", "Nama Siswa", "Nominal Terkumpul", "Sisa Kekurangan", "Status", "Penginput", "Waktu Update"];
+    const rows = list.map(s => {
+      const kurang = Math.max(0, TARGET_PER_SISWA - s.bayar);
+      const status = kurang === 0 ? "LUNAS" : "CICILAN";
+      return [
+        `"${s.kelas}"`,
+        s.absen,
+        `"${s.nama}"`,
+        s.bayar,
+        kurang,
+        status,
+        `"${s.penginput || '-'}"`,
+        `"${s.updatedAt || '-'}"`
+      ].join(",");
+    });
+
+    const csvContent = "data:text/csv;charset=utf-8," + [header.join(","), ...rows].join("\n");
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `Rekap_Iuran_HUT37_BP2_${new Date().toISOString().slice(0,10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  // Jalankan saat halaman dibuka
+  initDropdowns();
+  startDataSync();
+</script>
+</body>
+</html>
